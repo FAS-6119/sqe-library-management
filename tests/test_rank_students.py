@@ -1,5 +1,7 @@
 """TDD tests for rank_students — Lab 8 (Red-Green-Refactor)."""
 
+import pytest
+
 from gradebook.gradebook import Roster, Student, rank_students
 
 
@@ -47,3 +49,37 @@ def test_rank_students_identical_average_and_name_ordered_by_roll_no():
     roster.register(first)
     roster.register(second)
     assert [s.roll_no for s in rank_students(roster)] == [303, 305]
+
+
+# --- percentile() tests (Lab 9 review follow-up) ---
+from gradebook.gradebook import percentile
+
+
+def test_percentile_sole_student_is_100():
+    roster = Roster()
+    s = make_student("Ali", 101, [80])
+    roster.register(s)
+    assert percentile(s, roster) == 100.0
+
+
+def test_percentile_mid_field():
+    roster = Roster()
+    low = make_student("Low", 103, [50])     # 50
+    mid = make_student("Mid", 102, [70])     # 70
+    high = make_student("High", 101, [90])   # 90
+    for s in (low, mid, high):
+        roster.register(s)
+    assert percentile(mid, roster) == pytest.approx(50.0)    # 1 of 2 others below
+    assert percentile(high, roster) == pytest.approx(100.0)
+    assert percentile(low, roster) == pytest.approx(0.0)
+
+
+def test_percentile_ties_count_as_not_below():
+    roster = Roster()
+    a = make_student("Amy", 201, [70, 80])    # 75
+    b = make_student("Bob", 202, [70, 80])    # 75
+    c = make_student("Cid", 203, [90])        # 90
+    for s in (a, b, c):
+        roster.register(s)
+    assert percentile(a, roster) == pytest.approx(0.0)      # tie with Bob: not below
+    assert percentile(c, roster) == pytest.approx(100.0)

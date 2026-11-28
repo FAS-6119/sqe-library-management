@@ -121,8 +121,17 @@ class Student:
 
 
 def percentile(student, roster):
-    below = sum(1 for s in roster.students if s.average() < student.average())
-    return below / len(roster.students) * 100.0
+    """Percentile of `student` within `roster` (REQ-13).
+
+    Definition: percentage of the OTHER students whose average is strictly lower
+    than this student's average. Ties (equal averages) count as "not below".
+    A roster of one (no other students) yields 100.0 by definition.
+    """
+    others = [s for s in roster.students if s is not student]
+    if not others:
+        return 100.0
+    below = sum(1 for s in others if s.average() < student.average())
+    return below / len(others) * 100.0
 
 
 class Roster:
