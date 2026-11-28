@@ -1,38 +1,30 @@
-# Master Progress Tracker — SQE Lab Series
+# Master Progress Tracker — SQE Lab Series (final state, 2026-11-28)
 
 Legend: NOT STARTED → ANALYZED → IN PROGRESS → IMPLEMENTED → TESTED → DOCUMENTED → VERIFIED → READY FOR SUBMISSION
 
-| Lab | Title | Status | Evidence / Notes |
-|-----|-------|--------|------------------|
-| Lab 01 | GitHub Repository & SQE Project Setup (sqe-library-management page) | VERIFIED | Issues #1–#3 exist (library backlog); labels created (bug, enhancement, testing, documentation, high-priority, quality + severity/priority/type/status sets); `docs/SCREENSHOTS.md` runbook |
-| Labs 1&2 | Repo Setup: branch protection, templates, CONTRIBUTING, Project board | IN PROGRESS → verify | Files committed (PR #1). **Branch protection + merge-commit toggle need your browser** (token lacks admin scope). Project board creation needs browser. |
-| Lab 02 | Branching, Commits, PRs, conflicts, rebase | IN PROGRESS → verify | Sequential PR flow on session branch; conflict documented in `docs/workflow-notes.md` |
-| Lab 03 | GitHub Issues as Defect Management | IN PROGRESS | 5 defects filed, triage-log, 3 fix PRs, milestone `v0.2 — Grade Statistics` (#1) |
-| Lab 03 (ref) | GradeBook Requirements Specification | VERIFIED | Requirement IDs REQ-1…REQ-13 used in RTM/tests |
-| Lab 04 | Test Planning & Test Cases (IEEE 829) | IN PROGRESS | `docs/test-plan.md`, `docs/test-cases.md`, `docs/rtm.md` |
-| Lab 05 | Equivalence Partitioning | IN PROGRESS | `docs/ep-analysis.md`; tests/test_letter_grade.py, test_roster.py, test_validate_name.py |
-| Lab 06 | Boundary Value Analysis | IN PROGRESS | `docs/bva-analysis.md`; tests/test_letter_grade_bva.py |
-| Lab 07 | Unit Testing (fixtures, mocks) | IN PROGRESS | `pytest.ini`, `docs/unit-testing-notes.md` |
-| Lab 08 | Test-Driven Development | IN PROGRESS | `docs/tdd-log.md`; `feature` flow on session branch → merged PR |
-| Lab 09 | Code Review via PRs | IN PROGRESS | `docs/code-review-checklist.md`; flawed-percentile PR reviewed on GitHub |
-| Lab 10 | Static Analysis (SonarCloud) | IN PROGRESS (manual step) | `sonar-project.properties`, `docs/sonar-findings.md`; SonarCloud import = browser step |
-| Lab 11 | Automated Test Coverage | IN PROGRESS | `docs/coverage-notes.md`; gate `--cov-fail-under=85` |
-| Lab 12 | API Testing (Flask) | IN PROGRESS | `src/api/app.py`, `tests/test_api_*.py`, `docs/api-exploration.md` (real curl evidence) |
-| Lab 13 | Selenium UI Testing | IN PROGRESS (needs local browser) | `src/webapp/`, `pages/student_page.py`, `tests/test_ui_journeys.py`, `docs/selenium-notes.md` |
-| Lab 14 | CI/CD (GitHub Actions) | NOT PROVIDED | Referenced by manuals; not part of provided materials |
-| Lab 15 | Defect Lifecycle & Audit | NOT PROVIDED | Referenced by manuals; not part of provided materials |
+| Lab | Title | Status | Evidence |
+|-----|-------|--------|----------|
+| Lab 01 | GitHub Repository & SQE Project Setup | **VERIFIED** | Repo + structure; README/.gitignore/LICENSE; issues #1–#3 (pre-existing, kept); labels created (bug, enhancement, testing, documentation, high-priority, quality + 10 severity/priority/type/status); **Project board + branch protection = your 10-min browser step** (token lacks write scopes) |
+| Labs 1&2 | Repo setup: branch protection, templates, CONTRIBUTING, Project board | **READY FOR SUBMISSION** | templates committed (#4); branch protection/merge-method toggle = your browser step; `docs/workflow-notes.md` (incl. real commit-log excerpt & conflict write-up) |
+| Lab 02 | Branching, Commits, PRs, conflicts, rebase | **READY FOR SUBMISSION** | 13 merged squash PRs; linear main verified; conflict + commit hygiene documented; rebase practice honestly documented (see workflow-notes) |
+| Lab 03 | GitHub Issues as Defect Management | **VERIFIED** | 5 defects filed (#7,#8,#9,#10,#11) + #12 found later; triage-log; #7,#8,#9 fixed via PRs #13–#15; #10,#11 wontfix (documented); milestone `v0.2 — Grade Statistics` 6/6 closed; regression notes on issues |
+| Lab 03 (ref) | GradeBook Requirements Specification | **VERIFIED** | REQ-1…REQ-13 anchored in RTM/tests |
+| Lab 04 | Test Planning & Test Cases (IEEE 829) | **VERIFIED** | `docs/test-plan.md`, `docs/test-cases.md` (14 cases, pre/post-fix execution), `docs/rtm.md` (2 gaps closed: TC-013, TC-014), `reports/lab04-*.txt` (10→13→14) |
+| Lab 05 | Equivalence Partitioning | **VERIFIED** | `docs/ep-analysis.md`, `tests/test_letter_grade.py`, `test_roster.py`, `test_validate_name.py`, 47→78 tests green, `reports/lab05-pytest-run.txt` |
+| Lab 06 | Boundary Value Analysis | **VERIFIED** | `docs/bva-analysis.md`, `tests/test_letter_grade_bva.py` (18 cases), #12 found & fixed; 78→105 green; `reports/lab06-*.txt` |
+| Lab 07 | Unit Testing (fixtures, mocks) | **VERIFIED** | shared fixtures w/ scope comments (`conftest.py`), `test_roster_average.py`, `test_persistence.py` (mocked open + GradeBookIOError), parametrized sweep, `pytest.ini`, `docs/unit-testing-notes.md` |
+| Lab 08 | Test-Driven Development | **VERIFIED** | `rank_students()` via 5 cycles (13 ordered commits), `docs/tdd-log.md`, red/green/refactor logs in `reports/lab08-*.txt`, merged PR #19 |
+| Lab 09 | Code Review via PRs | **VERIFIED** | `docs/code-review-checklist.md` (checklist + retrospective); PR #20: 7 inline comments incl. 1 suggestion block, Request-changes flow (own-PR restriction documented), fixes `71693f6`, 7/7 threads resolved, merged |
+| Lab 10 | Static Analysis (SonarCloud) | **IN PROGRESS — manual step** | `sonar-project.properties`; ruff pre-triage (7 findings fixed, `README`-level cleanup); `docs/sonar-findings.md`; **first scan + Quality Gate screenshot = your sonarcloud.io step** |
+| Lab 11 | Automated Test Coverage | **VERIFIED** | 82% → **100% line, 60/60 branch**; `docs/coverage-notes.md`; gate `--cov-fail-under=85` in `pytest.ini`, proven exit≠0 at 71.63% and exit=0 at 100% (`reports/lab11-gate-*.txt`) |
+| Lab 12 | API Testing (Flask track) | **VERIFIED** | `src/api/app.py` (5 endpoints; 201/200/400/404/409); 23 API tests; `docs/api-exploration.md` + `reports/lab12-curl-session.txt` (real curl); suite 141 passed, cov 98% |
+| Lab 13 | Selenium UI Testing | **IMPLEMENTED — run locally** | `src/webapp/`, `pages/student_page.py` (POM + WebDriverWait), `tests/test_ui_journeys.py` (4 journeys, skip w/o browser), `docs/selenium-notes.md`; curl-verified end-to-end |
+| Lab 14 | CI/CD (GitHub Actions) | **NOT PROVIDED** | Referenced in manuals; materials not in the PDFs |
+| Lab 15 | Defect Lifecycle & Audit | **NOT PROVIDED** | Referenced in manuals; materials not in the PDFs |
 
-## Environment
+## Overall
 
-- Sandbox: Python 3.11.2, Node 22, pip egress to PyPI OK; **no Java/Maven** (Java Lab 12 track not used); **no GUI browser** (Lab 13 execution is a manual step); `gh` token has issues/pulls scope but **not admin/project scopes**.
-- GitHub repo: `FAS-6119/sqe-library-management` (public), default branch `main`.
-- Working branch: `arena/3123ce63-sqe-library-management`; all work lands here, merges to `main` via PRs.
-
-## Pending manual actions (yours)
-
-1. Branch protection on `main` (Settings → Branches): require PR, 1 approving review, empty required checks — screenshot.
-2. Repo Settings → General: disable *Allow merge commits*, keep *Allow squash merging* — Lab 1&2 Task 3.
-3. Create GitHub Project **SQE Lab Board** (Board view) with columns Backlog / In Progress / In Review / Done; add Issues #1–#3 (+ any defect issues) — screenshot.
-4. SonarCloud: import the repo at sonarcloud.io with Automatic Analysis; capture before/after Quality Gate — screenshots.
-5. Any UI screenshots from the runbook (`docs/SCREENSHOTS.md`).
-6. Lab 13: run the Selenium suite on your machine (needs Chrome/Firefox): `pytest tests/test_ui_journeys.py -v`.
+- Labs 01–13: code complete and verified wherever this sandbox can execute (141 passed, 4 UI skips).
+- Manual steps left to you (≈30–45 min): branch protection, merge-method toggle, Project board,
+  SonarCloud import + before/after screenshots, and the 5-minute Selenium run on your machine.
+- See `docs/SCREENSHOTS.md` for the exact screenshot list to add to `screenshots/`.

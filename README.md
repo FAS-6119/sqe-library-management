@@ -9,8 +9,7 @@
 > issues (Book/Member/Search) are tracked here as Lab 01 deliverables and as backlog for the
 > optional product vision (see Issues #1–#3).
 
-[![CI](https://github.com/FAS-6119/sqe-library-management/actions/workflows/ci.yml/badge.svg)](https://github.com/FAS-6119/sqe-library-management/actions/workflows/ci.yml)
-<!-- CI badge placeholder — wired to GitHub Actions in the CI/CD lab (Lab 14, not part of this submission). -->
+<!-- CI badge: not added — Lab 14 (CI/CD) was not provided in the course materials, so no workflow exists yet. -->
 
 ## Project Description
 
