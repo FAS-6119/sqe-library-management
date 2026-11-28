@@ -24,18 +24,16 @@ def test_add_student_scores_per_student_rule(n_scores, expect_ok):
 
 # --- add_score() equivalence classes (REQ-3, REQ-4) ---
 @pytest.mark.parametrize("score", [0, 1, 50, 99, 100])
-def test_add_score_valid_classes(score):
-    s = Student("Ali", 101)
-    s.add_score(score)
-    assert s.scores == [score]
+def test_add_score_valid_classes(fresh_student, score):
+    fresh_student.add_score(score)
+    assert fresh_student.scores == [score]
 
 
 @pytest.mark.parametrize("score", [-1, -100, 101, 150])
-def test_add_score_invalid_range_classes(score):
-    s = Student("Ali", 101)
+def test_add_score_invalid_range_classes(fresh_student, score):
     with pytest.raises(ValueError):
-        s.add_score(score)
-    assert s.scores == []
+        fresh_student.add_score(score)
+    assert fresh_student.scores == []
 
 
 @pytest.mark.parametrize("score", ["80", None, True, 85.5j])
@@ -46,7 +44,7 @@ def test_add_score_non_numeric_classes(score):
 
 
 # --- REQ-1 duplicate roll number ---
-def test_register_duplicate_roll_number_rejected():
+def test_register_duplicate_roll_number_rejected(enrolled_student):
     roster = Roster()
     roster.register(Student("Ali", 101))
     with pytest.raises(ValueError):
@@ -64,11 +62,8 @@ def test_add_student_duplicate_roll_number_rejected():
         roster.add_student(s2)
 
 
-def test_distinct_roll_numbers_accepted():
-    roster = Roster()
-    roster.register(Student("Ali", 101))
-    roster.register(Student("Sara", 102))
-    assert [s.roll_no for s in roster.students] == [101, 102]
+def test_distinct_roll_numbers_accepted(populated_roster):
+    assert [s.roll_no for s in populated_roster.students] == [101, 102]
 
 
 def test_max_scores_constant_is_six():
