@@ -199,7 +199,7 @@ class Roster:
 
     def generate_top_students(self, n=5):
         """Ranked top-students report (REQ-13)."""
-        ranked = sorted(self.students, key=lambda s: (-s.average(), s.name.lower(), s.roll_no))
+        ranked = rank_students(self)
         lines = ["GradeBook — Top Students Report"]
         for i, s in enumerate(ranked[:n], start=1):
             lines.append(f"{i}. {s.name} (roll {s.roll_no}) — {s.average():.1f} [{s.letter_grade()}]")
