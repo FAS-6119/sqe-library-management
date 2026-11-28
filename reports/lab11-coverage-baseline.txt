@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/user/sqe-library-management
+configfile: pytest.ini
+testpaths: tests
+plugins: mock-3.17.0, cov-7.1.0
+collected 105 items
+
+tests/test_add_score_parametrized.py .........                           [  8%]
+tests/test_letter_grade.py ..........                                    [ 18%]
+tests/test_letter_grade_bva.py .....................                     [ 38%]
+tests/test_persistence.py ....                                           [ 41%]
+tests/test_rank_students.py ........                                     [ 49%]
+tests/test_roster.py .........................                           [ 73%]
+tests/test_roster_average.py ....                                        [ 77%]
+tests/test_seed_roster.py ..                                             [ 79%]
+tests/test_validate_name.py ......................                       [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.11.2-final-0 ________________
+
+Name                         Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------------
+src/gradebook/__init__.py        3      0      0      0   100%
+src/gradebook/gradebook.py     145     24     60      7    82%   80, 82, 104, 108, 111, 118, 121, 124, 153, 169, 184, 190-193, 208-211, 215-221, 248->247
+------------------------------------------------------------------------
+TOTAL                          148     24     60      7    82%
+============================= 105 passed in 0.25s ==============================
