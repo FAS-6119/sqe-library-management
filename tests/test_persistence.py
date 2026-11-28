@@ -19,10 +19,10 @@ def test_save_to_file_writes_expected_content(mocker, tmp_path):
     mocked_open = mocker.patch("builtins.open", mocker.mock_open())
     roster = _two_student_roster()
 
-    roster.save_to_file("/tmp/gradebook-any.txt")   # path is fake; open is mocked
+    roster.save_to_file("/tmp/gradebook-any.txt")  # path is fake; open is mocked
 
     handle = mocked_open.return_value
-    written = "".join(call.args[0] for call in handle.write.call_args_list)
+    written = "".join("".join(call.args[0]) for call in handle.writelines.call_args_list)
     assert "101,Ali,80;90\n" in written
     assert "102,Sara,70\n" in written
     mocked_open.assert_called_once_with("/tmp/gradebook-any.txt", "w", encoding="utf-8")
@@ -36,7 +36,7 @@ def test_save_to_file_wraps_oserror_in_gradebookioerror(mocker):
         roster.save_to_file("/anywhere/records.txt")
 
     assert "could not save roster" in str(excinfo.value)
-    assert excinfo.value.__cause__ is not None          # original OSError preserved
+    assert excinfo.value.__cause__ is not None  # original OSError preserved
 
 
 def test_save_to_file_round_trip_real_file(tmp_path):

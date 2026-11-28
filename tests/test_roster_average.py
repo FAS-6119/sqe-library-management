@@ -30,4 +30,6 @@ def test_class_average_multiple_students(populated_roster):
 
 def test_class_average_uses_roster_fixture_not_setup_code(populated_roster):
     # Guards against regression to copy-pasted arrange blocks (Lab 7, Task 1)
-    assert [s.average() for s in populated_roster.students] == pytest.approx([85.0, 70.0])
+    assert [s.average() for s in populated_roster.students] == pytest.approx(
+        [85.0, 70.0]
+    )

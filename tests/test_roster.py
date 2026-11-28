@@ -5,11 +5,15 @@ from gradebook.gradebook import MAX_SCORES, Roster, Student
 
 # --- Equivalence classes for the scores-per-student rule (Lab 5, Task 3) ---
 # Finalisation rule (add_student): 0 scores invalid, 1-6 valid, 7+ invalid.
-@pytest.mark.parametrize("n_scores,expect_ok", [
-    (0, False),
-    (3, True),
-    (8, False),
-], ids=["zero-scores", "three-scores", "eight-scores"])
+@pytest.mark.parametrize(
+    "n_scores,expect_ok",
+    [
+        (0, False),
+        (3, True),
+        (8, False),
+    ],
+    ids=["zero-scores", "three-scores", "eight-scores"],
+)
 def test_add_student_scores_per_student_rule(n_scores, expect_ok):
     s = Student("Ali", 101)
     s.scores.extend([70] * n_scores)
@@ -73,9 +77,17 @@ def test_max_scores_constant_is_six():
 # --- Boundary Value Analysis: scores-per-student (Lab 6, Task 3) ---
 # add_score(): a score may be appended while len < MAX_SCORES (6).
 # The boundary pair is "5 recorded -> add allowed (6th, OK)" vs "6 recorded -> add rejected (7th)".
-@pytest.mark.parametrize("current,expect_ok", [
-    (0, True), (1, True), (2, True), (5, True), (6, False),
-], ids=["zero->one", "one->two", "two->three", "five->six", "six->seven-rejected"])
+@pytest.mark.parametrize(
+    "current,expect_ok",
+    [
+        (0, True),
+        (1, True),
+        (2, True),
+        (5, True),
+        (6, False),
+    ],
+    ids=["zero->one", "one->two", "two->three", "five->six", "six->seven-rejected"],
+)
 def test_add_score_at_count_boundary(current, expect_ok):
     s = Student("Ali", 101)
     s.scores = [70] * current

@@ -1,5 +1,6 @@
 """Module-scoped fixture demonstration — Lab 7, Task 1."""
 
+
 def test_big_seed_roster_is_consistent(big_seed_roster):
     # module-scoped fixture: built once, reused by every test in this module
     assert len(big_seed_roster.students) == 50

@@ -25,9 +25,9 @@ def test_rank_students_single_student_roster():
 
 def test_rank_students_orders_by_average_descending():
     roster = Roster()
-    low = make_student("Low", 103, [50, 60])     # 55
-    high = make_student("High", 101, [90, 95])   # 92.5
-    mid = make_student("Mid", 102, [70, 80])     # 75
+    low = make_student("Low", 103, [50, 60])  # 55
+    high = make_student("High", 101, [90, 95])  # 92.5
+    mid = make_student("Mid", 102, [70, 80])  # 75
     for s in (low, high, mid):
         roster.register(s)
     assert [s.name for s in rank_students(roster)] == ["High", "Mid", "Low"]
@@ -35,17 +35,20 @@ def test_rank_students_orders_by_average_descending():
 
 def test_rank_students_breaks_ties_alphabetically():
     roster = Roster()
-    zoe = make_student("zoe", 301, [70])       # identical average 70.0
+    zoe = make_student("zoe", 301, [70])  # identical average 70.0
     amy = make_student("Amy", 302, [70])
-    for s in (zoe, amy):                        # insertion order: zoe first
+    for s in (zoe, amy):  # insertion order: zoe first
         roster.register(s)
-    assert [s.name for s in rank_students(roster)] == ["Amy", "zoe"]   # alphabetical, case-insensitive
+    assert [s.name for s in rank_students(roster)] == [
+        "Amy",
+        "zoe",
+    ]  # alphabetical, case-insensitive
 
 
 def test_rank_students_identical_average_and_name_ordered_by_roll_no():
     roster = Roster()
-    first = make_student("Ali", 305, [70, 80])    # avg 75 — inserted first
-    second = make_student("Ali", 303, [70, 80])   # same avg, same name, lower roll_no
+    first = make_student("Ali", 305, [70, 80])  # avg 75 — inserted first
+    second = make_student("Ali", 303, [70, 80])  # same avg, same name, lower roll_no
     roster.register(first)
     roster.register(second)
     assert [s.roll_no for s in rank_students(roster)] == [303, 305]
@@ -64,22 +67,22 @@ def test_percentile_sole_student_is_100():
 
 def test_percentile_mid_field():
     roster = Roster()
-    low = make_student("Low", 103, [50])     # 50
-    mid = make_student("Mid", 102, [70])     # 70
-    high = make_student("High", 101, [90])   # 90
+    low = make_student("Low", 103, [50])  # 50
+    mid = make_student("Mid", 102, [70])  # 70
+    high = make_student("High", 101, [90])  # 90
     for s in (low, mid, high):
         roster.register(s)
-    assert percentile(mid, roster) == pytest.approx(50.0)    # 1 of 2 others below
+    assert percentile(mid, roster) == pytest.approx(50.0)  # 1 of 2 others below
     assert percentile(high, roster) == pytest.approx(100.0)
     assert percentile(low, roster) == pytest.approx(0.0)
 
 
 def test_percentile_ties_count_as_not_below():
     roster = Roster()
-    a = make_student("Amy", 201, [70, 80])    # 75
-    b = make_student("Bob", 202, [70, 80])    # 75
-    c = make_student("Cid", 203, [90])        # 90
+    a = make_student("Amy", 201, [70, 80])  # 75
+    b = make_student("Bob", 202, [70, 80])  # 75
+    c = make_student("Cid", 203, [90])  # 90
     for s in (a, b, c):
         roster.register(s)
-    assert percentile(a, roster) == pytest.approx(0.0)      # tie with Bob: not below
+    assert percentile(a, roster) == pytest.approx(0.0)  # tie with Bob: not below
     assert percentile(c, roster) == pytest.approx(100.0)
