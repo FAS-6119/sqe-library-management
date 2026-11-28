@@ -123,8 +123,9 @@ class Student:
 def percentile(student, roster):
     """Percentile of `student` within `roster` (REQ-13).
 
-    Definition: percentage of students (excluding `student`) whose average is
-    strictly lower than this student's average. A 1-student roster yields 100.0.
+    Definition: percentage of the OTHER students whose average is strictly lower
+    than this student's average. Ties (equal averages) count as "not below".
+    A roster of one (no other students) yields 100.0 by definition.
     """
     others = [s for s in roster.students if s is not student]
     if not others:
