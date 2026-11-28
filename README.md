@@ -9,7 +9,7 @@
 > issues (Book/Member/Search) are tracked here as Lab 01 deliverables and as backlog for the
 > optional product vision (see Issues #1–#3).
 
-<!-- CI badge: not added — Lab 14 (CI/CD) was not provided in the course materials, so no workflow exists yet. -->
+<!-- CI badge: not added — Lab 14 (CI/CD) is not required for this submission (instructor has not asked), so no workflow exists yet. -->
 
 ## Project Description
 
@@ -44,7 +44,7 @@ pytest (unit, black-box, boundary, coverage), SonarCloud static analysis, and Se
 | Lab 12 | API Testing (Flask REST API + pytest) | ✅ Done |
 | Lab 13 | Selenium-Based Automated UI Testing | ⚠️ Implemented — needs a local browser to execute (see Lab 13) |
 
-Labs 14 (CI/CD) and 15 (Defect Lifecycle) are referenced inside the manuals but were not provided by the course.
+Labs 14 (CI/CD) and 15 (Defect Lifecycle) are skipped — the instructor has not asked for them.
 
 ## Technologies & Tools
 
