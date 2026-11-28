@@ -40,3 +40,16 @@ def test_validate_name_digits_or_symbols(name):
 def test_validate_name_non_string(bad):
     with pytest.raises(TypeError):
         validate_name(bad)
+
+
+# --- Boundary Value Analysis: name length rule (Lab 6, Task 4) ---
+@pytest.mark.parametrize("length,expect_ok", [
+    (0, False), (1, True), (49, True), (50, True), (51, False),
+], ids=["zero", "one", "forty-nine", "fifty", "fifty-one"])
+def test_validate_name_length_boundaries(length, expect_ok):
+    name = "A" * length
+    if expect_ok:
+        assert validate_name(name) == name
+    else:
+        with pytest.raises(ValueError):
+            validate_name(name)

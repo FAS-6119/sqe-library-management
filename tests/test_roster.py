@@ -73,3 +73,21 @@ def test_distinct_roll_numbers_accepted():
 
 def test_max_scores_constant_is_six():
     assert MAX_SCORES == 6
+
+
+# --- Boundary Value Analysis: scores-per-student (Lab 6, Task 3) ---
+# add_score(): a score may be appended while len < MAX_SCORES (6).
+# The boundary pair is "5 recorded -> add allowed (6th, OK)" vs "6 recorded -> add rejected (7th)".
+@pytest.mark.parametrize("current,expect_ok", [
+    (0, True), (1, True), (2, True), (5, True), (6, False),
+], ids=["zero->one", "one->two", "two->three", "five->six", "six->seven-rejected"])
+def test_add_score_at_count_boundary(current, expect_ok):
+    s = Student("Ali", 101)
+    s.scores = [70] * current
+    if expect_ok:
+        s.add_score(70)
+        assert len(s.scores) == current + 1
+    else:
+        with pytest.raises(ValueError):
+            s.add_score(70)
+        assert len(s.scores) == 6
