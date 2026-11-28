@@ -1,0 +1,2 @@
+FAILED tests/test_rank_students.py::test_rank_students_identical_average_and_name_ordered_by_roll_no
+========================= 1 failed, 4 passed in 0.02s ==========================

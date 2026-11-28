@@ -38,3 +38,12 @@ def test_rank_students_breaks_ties_alphabetically():
     for s in (zoe, amy):                        # insertion order: zoe first
         roster.register(s)
     assert [s.name for s in rank_students(roster)] == ["Amy", "zoe"]   # alphabetical, case-insensitive
+
+
+def test_rank_students_identical_average_and_name_ordered_by_roll_no():
+    roster = Roster()
+    first = make_student("Ali", 305, [70, 80])    # avg 75 — inserted first
+    second = make_student("Ali", 303, [70, 80])   # same avg, same name, lower roll_no
+    roster.register(first)
+    roster.register(second)
+    assert [s.roll_no for s in rank_students(roster)] == [303, 305]
