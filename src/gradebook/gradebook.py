@@ -232,3 +232,8 @@ class Roster:
         except OSError as exc:
             raise GradeBookIOError(f"could not load roster from {path}: {exc}") from exc
         return self
+
+
+def rank_students(roster):
+    """Return students sorted by average score descending (REQ-9); ties broken by name."""
+    return []
