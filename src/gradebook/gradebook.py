@@ -120,11 +120,6 @@ class Student:
         return f"Student(name={self.name!r}, roll_no={self.roll_no}, scores={self.scores})"
 
 
-def rank_students(roster):
-    """Return students sorted by average score descending; ties broken alphabetically by name (REQ-9)."""
-    return sorted(roster.students, key=lambda s: (-s.average(), s.name))
-
-
 def percentile(student, roster):
     """Percentile of `student` within `roster` (REQ-13).
 
@@ -237,3 +232,13 @@ class Roster:
         except OSError as exc:
             raise GradeBookIOError(f"could not load roster from {path}: {exc}") from exc
         return self
+
+
+def _rank_key(student):
+    """Sort key: average descending; ties by name (case-insensitive); then roll_no for determinism."""
+    return (-student.average(), student.name.lower(), student.roll_no)
+
+
+def rank_students(roster):
+    """Return students sorted by average score descending (REQ-9); ties broken by name."""
+    return sorted(roster.students, key=_rank_key)

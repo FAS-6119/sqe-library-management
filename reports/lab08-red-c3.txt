@@ -1,0 +1,2 @@
+FAILED tests/test_rank_students.py::test_rank_students_orders_by_average_descending
+========================= 1 failed, 2 passed in 0.02s ==========================
