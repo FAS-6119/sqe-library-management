@@ -235,8 +235,8 @@ class Roster:
 
 
 def _rank_key(student):
-    """Sort key for ranking: average only for now — tie-breaking arrives in cycle 4 (TDD order)."""
-    return (-student.average(),)
+    """Sort key: average descending; ties broken by name (case-insensitive, REQ-9)."""
+    return (-student.average(), student.name.lower())
 
 
 def rank_students(roster):
