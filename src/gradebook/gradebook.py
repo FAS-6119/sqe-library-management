@@ -92,6 +92,8 @@ class Student:
         """
         if not _is_number(score):
             raise TypeError("score must be a number")
+        if score < MIN_SCORE or score > MAX_SCORE:
+            raise ValueError("score must be between 0 and 100 inclusive")
         if len(self.scores) > MAX_SCORES:
             raise ValueError(f"a student may have at most {MAX_SCORES} scores")
         self.scores.append(score)
