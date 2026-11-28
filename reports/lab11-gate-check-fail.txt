@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/user/sqe-library-management
+configfile: pytest.ini
+testpaths: tests
+plugins: mock-3.17.0, cov-7.1.0
+collected 99 items
+
+tests/test_add_score_parametrized.py .........                           [  9%]
+tests/test_letter_grade.py ..........                                    [ 19%]
+tests/test_letter_grade_bva.py .....................                     [ 40%]
+tests/test_rank_students.py ........                                     [ 48%]
+tests/test_roster.py .........................                           [ 73%]
+tests/test_roster_average.py ....                                        [ 77%]
+tests/test_validate_name.py ......................
+ERROR: Coverage failure: total of 72 is less than fail-under=85
+                                                                         [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.11.2-final-0 ________________
+
+Name                         Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------------
+src/gradebook/__init__.py        3      0      0      0   100%
+src/gradebook/gradebook.py     145     41     60      6    71%   80, 82, 104, 108, 111, 118, 121, 124, 153, 169, 184, 190-193, 208-211, 215-221, 229-238, 242-253
+------------------------------------------------------------------------
+TOTAL                          148     41     60      6    72%
+FAIL Required test coverage of 85% not reached. Total coverage: 71.63%
+============================== 99 passed in 0.20s ==============================
