@@ -229,8 +229,10 @@ class Roster:
         try:
             with open(path, "w", encoding="utf-8") as fh:
                 fh.writelines(
-                    f"{s.roll_no},{s.name},{';'.join(str(sc) for sc in s.scores)}\n"
-                    for s in self.students
+                    [
+                        f"{s.roll_no},{s.name},{';'.join(str(sc) for sc in s.scores)}\n"
+                        for s in self.students
+                    ]
                 )
         except OSError as exc:
             raise GradeBookIOError(f"could not save roster to {path}: {exc}") from exc
