@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GradeBook</title>
+<style>
+  :root { --accent: #1d5cd0; --danger: #b3261e; --bg: #f6f8fc; --card: #ffffff; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg);
+         margin: 0; padding: 2rem 1rem; color: #1a1c20; }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+  .sub { color: #5a5e66; margin-bottom: 1.25rem; font-size: 0.9rem; }
+  .card { background: var(--card); border: 1px solid #e2e6ee; border-radius: 10px;
+          padding: 1rem 1.25rem; margin-bottom: 1rem; box-shadow: 0 1px 2px rgba(16,24,40,.05); }
+  label { display: block; font-size: 0.85rem; font-weight: 600; margin: 0.5rem 0 0.25rem; }
+  input { width: 100%; padding: 0.5rem 0.6rem; border: 1px solid #ccd2de; border-radius: 6px;
+          font-size: 0.95rem; }
+  input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  button { margin-top: 0.6rem; background: var(--accent); color: #fff; border: 0; border-radius: 6px;
+           padding: 0.55rem 1.1rem; font-size: 0.95rem; cursor: pointer; }
+  button:hover { background: #1648a8; }
+  .error { display: none; margin-top: 0.5rem; color: var(--danger); font-size: 0.9rem;
+           background: #fdeceb; border: 1px solid #f5c4c0; border-radius: 6px; padding: 0.45rem 0.6rem; }
+  .notice { display: none; margin-top: 0.5rem; color: #0b5c29; font-size: 0.9rem;
+            background: #e9f7ee; border: 1px solid #bfe6cd; border-radius: 6px; padding: 0.45rem 0.6rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid #eceff5; }
+  th { color: #454a54; font-size: 0.8rem; text-transform: uppercase; letter-spacing: .04em; }
+  .empty { color: #8a8f9a; text-align: center; padding: 1rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>GradeBook</h1>
+  <p class="sub">Roster &amp; grade statistics — Lab 13 front-end for the GradeBook API</p>
+
+  <section class="card" aria-labelledby="add-student-heading">
+    <h2 id="add-student-heading">Add student</h2>
+    <label for="name-input">Name</label>
+    <input id="name-input" type="text" autocomplete="off" placeholder="e.g. Ayesha Khan">
+    <label for="roll-input">Roll number</label>
+    <input id="roll-input" type="number" min="0" step="1" placeholder="e.g. 101">
+    <button id="add-btn" type="button">Add Student</button>
+    <div id="form-error" class="error" role="alert"></div>
+    <div id="form-notice" class="notice" role="status"></div>
+  </section>
+
+  <section class="card" aria-labelledby="add-score-heading">
+    <h2 id="add-score-heading">Add score</h2>
+    <label for="score-roll-input">Roll number</label>
+    <input id="score-roll-input" type="number" min="0" step="1" placeholder="e.g. 101">
+    <label for="score-input">Score (0–100)</label>
+    <input id="score-input" type="number" min="0" max="100" step="1" placeholder="e.g. 85">
+    <button id="score-add-btn" type="button">Add Score</button>
+    <div id="score-message" class="error" role="alert"></div>
+  </section>
+
+  <section class="card" aria-labelledby="roster-heading">
+    <h2 id="roster-heading">Roster</h2>
+    <table id="roster-table">
+      <thead><tr><th>Name</th><th>Roll No</th><th>Average</th><th>Grade</th></tr></thead>
+      <tbody id="roster-body"><tr><td colspan="4" class="empty">No students yet</td></tr></tbody>
+    </table>
+  </section>
+</main>
+
+<script>
+"use strict";
+// Observability for tests: every API call increments this counter (see journey 3).
+window.apiCallCount = 0;
+
+async function api(path, options = {}) {
+  window.apiCallCount += 1;
+  const resp = await fetch(path, options);
+  return resp;
+}
+const jsonHeaders = { "Content-Type": "application/json" };
+
+function letterGrade(avg) {
+  if (avg >= 90) return "A";
+  if (avg >= 80) return "B";
+  if (avg >= 70) return "C";
+  if (avg >= 60) return "D";
+  return "F";
+}
+
+const $ = (id) => document.getElementById(id);
+const show = (el, text) => { el.textContent = text; el.style.display = "block"; };
+const hide = (el) => { el.style.display = "none"; };
+
+async function refreshRoster() {
+  const resp = await api("/students");
+  if (!resp.ok) return;
+  const students = await resp.json();
+  const tbody = $("roster-body");
+  if (students.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="4" class="empty">No students yet</td></tr>';
+    return;
+  }
+  tbody.innerHTML = students.map(s =>
+    `<tr id="row-${s.roll_no}"><td>${s.name}</td><td>${s.roll_no}</td>` +
+    `<td class="avg-cell">${Number(s.average).toFixed(1)}</td>` +
+    `<td class="grade-cell">${letterGrade(Number(s.average))}</td></tr>`
+  ).join("");
+}
+
+$("add-btn").addEventListener("click", async () => {
+  hide($("form-error")); hide($("form-notice"));
+  const name = $("name-input").value.trim();
+  const rollRaw = $("roll-input").value.trim();
+  // Client-side validation — must NOT call the API when invalid.
+  if (!name) { show($("form-error"), "Name must not be empty."); return; }
+  const roll = Number.parseInt(rollRaw, 10);
+  if (rollRaw === "" || Number.isNaN(roll) || roll < 0) {
+    show($("form-error"), "Roll number must be a non-negative integer."); return;
+  }
+  const resp = await api("/students", {
+    method: "POST", headers: jsonHeaders,
+    body: JSON.stringify({ name, roll_no: roll }),
+  });
+  if (resp.status === 201) {
+    $("name-input").value = ""; $("roll-input").value = "";
+    show($("form-notice"), `Added ${name} (roll ${roll}).`);
+    await refreshRoster();
+  } else {
+    const body = await resp.json().catch(() => ({}));
+    show($("form-error"), body.error || `Failed to add student (HTTP ${resp.status}).`);
+  }
+});
+
+$("score-add-btn").addEventListener("click", async () => {
+  hide($("score-message"));
+  const rollRaw = $("score-roll-input").value.trim();
+  const scoreRaw = $("score-input").value.trim();
+  const roll = Number.parseInt(rollRaw, 10);
+  const score = Number(scoreRaw);
+  if (rollRaw === "" || Number.isNaN(roll)) { show($("score-message"), "Enter a valid roll number."); return; }
+  if (scoreRaw === "" || Number.isNaN(score)) { show($("score-message"), "Enter a valid score."); return; }
+  const resp = await api(`/students/${roll}/scores`, {
+    method: "POST", headers: jsonHeaders,
+    body: JSON.stringify({ score }),
+  });
+  if (resp.status === 201) {
+    $("score-input").value = "";
+    await refreshRoster();   // live-update the table without a reload
+  } else {
+    const body = await resp.json().catch(() => ({}));
+    show($("score-message"), body.error || `Failed to add score (HTTP ${resp.status}).`);
+  }
+});
+
+refreshRoster();
+</script>
+</body>
+</html>
