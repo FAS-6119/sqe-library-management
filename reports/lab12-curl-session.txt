@@ -1,0 +1,157 @@
++ B=http://127.0.0.1:8123
++ curl -si -X POST http://127.0.0.1:8123/students -H 'Content-Type: application/json' -d '{"name":"Ayesha Khan","roll_no":101}'
+HTTP/1.1 201 CREATED
+Server: Werkzeug/3.1.9 Python/3.11.2
+Date: Sat, 28 Nov 2026 17:23:05 GMT
+Content-Type: application/json
+Content-Length: 51
+Connection: close
+
+{"average":0.0,"name":"Ayesha Khan","roll_no":101}
++ echo
+
++ echo
+
++ curl -si -X POST http://127.0.0.1:8123/students/101/scores -H 'Content-Type: application/json' -d '{"score":80}'
+HTTP/1.1 201 CREATED
+Server: Werkzeug/3.1.9 Python/3.11.2
+Date: Sat, 28 Nov 2026 17:23:05 GMT
+Content-Type: application/json
+Content-Length: 42
+Connection: close
+
+{"average":80.0,"roll_no":101,"score":80}
++ echo
+
++ echo
+
++ curl -si -X POST http://127.0.0.1:8123/students/101/scores -H 'Content-Type: application/json' -d '{"score":90}'
+HTTP/1.1 201 CREATED
+Server: Werkzeug/3.1.9 Python/3.11.2
+Date: Sat, 28 Nov 2026 17:23:05 GMT
+Content-Type: application/json
+Content-Length: 42
+Connection: close
+
+{"average":85.0,"roll_no":101,"score":90}
++ echo
+
++ echo
+
++ curl -si http://127.0.0.1:8123/students/101/average
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.11.2
+Date: Sat, 28 Nov 2026 17:23:05 GMT
+Content-Type: application/json
+Content-Length: 31
+Connection: close
+
+{"average":85.0,"roll_no":101}
++ echo
+
++ echo
+
++ curl -si http://127.0.0.1:8123/students/101
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.11.2
+Date: Sat, 28 Nov 2026 17:23:05 GMT
+Content-Type: application/json
+Content-Length: 52
+Connection: close
+
+{"average":85.0,"name":"Ayesha Khan","roll_no":101}
++ echo
+
++ echo
+
++ curl -si http://127.0.0.1:8123/students
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.11.2
+Date: Sat, 28 Nov 2026 17:23:05 GMT
+Content-Type: application/json
+Content-Length: 54
+Connection: close
+
+[{"average":85.0,"name":"Ayesha Khan","roll_no":101}]
++ echo
+
++ echo
+
++ curl -si -X POST http://127.0.0.1:8123/students/999/scores -H 'Content-Type: application/json' -d '{"score":50}'
+HTTP/1.1 404 NOT FOUND
+Server: Werkzeug/3.1.9 Python/3.11.2
+Date: Sat, 28 Nov 2026 17:23:05 GMT
+Content-Type: application/json
+Content-Length: 36
+Connection: close
+
+{"error":"unknown roll number 999"}
++ echo
+
++ echo
+
++ curl -si -X POST http://127.0.0.1:8123/students/101/scores -H 'Content-Type: application/json' -d '{"score":-1}'
+HTTP/1.1 400 BAD REQUEST
+Server: Werkzeug/3.1.9 Python/3.11.2
+Date: Sat, 28 Nov 2026 17:23:05 GMT
+Content-Type: application/json
+Content-Length: 54
+Connection: close
+
+{"error":"score must be between 0 and 100 inclusive"}
++ echo
+
++ echo
+
++ curl -si -X POST http://127.0.0.1:8123/students/101/scores -H 'Content-Type: application/json' -d '{"score":101}'
+HTTP/1.1 400 BAD REQUEST
+Server: Werkzeug/3.1.9 Python/3.11.2
+Date: Sat, 28 Nov 2026 17:23:05 GMT
+Content-Type: application/json
+Content-Length: 54
+Connection: close
+
+{"error":"score must be between 0 and 100 inclusive"}
++ echo
+
++ echo
+
++ curl -si -X POST http://127.0.0.1:8123/students -H 'Content-Type: application/json' -d '{"roll_no":102}'
+HTTP/1.1 400 BAD REQUEST
+Server: Werkzeug/3.1.9 Python/3.11.2
+Date: Sat, 28 Nov 2026 17:23:05 GMT
+Content-Type: application/json
+Content-Length: 44
+Connection: close
+
+{"error":"name must be a non-empty string"}
++ echo
+
++ echo
+
++ curl -si -X POST http://127.0.0.1:8123/students -H 'Content-Type: application/json' -d '{"name":"Dup","roll_no":101}'
+HTTP/1.1 409 CONFLICT
+Server: Werkzeug/3.1.9 Python/3.11.2
+Date: Sat, 28 Nov 2026 17:23:05 GMT
+Content-Type: application/json
+Content-Length: 58
+Connection: close
+
+{"error":"a student with roll number 101 already exists"}
++ echo
+
++ echo
+
++ curl -si -X POST http://127.0.0.1:8123/students/101/scores -H 'Content-Type: application/json' -d not-json
+HTTP/1.1 400 BAD REQUEST
+Server: Werkzeug/3.1.9 Python/3.11.2
+Date: Sat, 28 Nov 2026 17:23:05 GMT
+Content-Type: application/json
+Content-Length: 47
+Connection: close
+
+{"error":"request body must be a JSON object"}
++ echo
+
++ echo
+
