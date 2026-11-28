@@ -98,7 +98,9 @@ class Student:
 
     def average(self):
         """Arithmetic mean of recorded scores; 0.0 for a student with no scores (REQ-6)."""
-        return sum(self.scores) / len(self.scores)  # defect #A: zero division when empty
+        if not self.scores:
+            return 0.0
+        return sum(self.scores) / len(self.scores)
 
     def letter_grade(self):
         return letter_grade(self.average())
