@@ -1,0 +1,21 @@
+# Lab 10 — manual, one-off SonarCloud scan via GitHub Action.
+# Trigger: Actions tab → "SonarCloud (manual scan)" → Run workflow.
+# Requires: SONAR_TOKEN secret (SonarCloud → My Account → Security) added to the repo first;
+# the repo must be imported to SonarCloud (or Automatic Analysis enabled).
+# Deliberately NOT run on push — Lab 14 (CI) is out of scope for this submission.
+name: SonarCloud (manual scan)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sonarcloud:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history for blame/duplicate detection
+      - name: SonarCloud scan
+        uses: sonarsource/sonarqube-scan-action@master
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
