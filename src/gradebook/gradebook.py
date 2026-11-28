@@ -234,6 +234,11 @@ class Roster:
         return self
 
 
+def _rank_key(student):
+    """Sort key: average descending; ties by name (case-insensitive); then roll number for determinism."""
+    return (-student.average(), student.name.lower(), student.roll_no)
+
+
 def rank_students(roster):
     """Return students sorted by average score descending (REQ-9); ties broken by name."""
-    return sorted(roster.students, key=lambda s: -s.average())
+    return sorted(roster.students, key=_rank_key)
