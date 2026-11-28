@@ -108,3 +108,26 @@ small Conventional Commits *before* opening the Lab 8 PR (the rank_students seri
 commit. Local `git rebase -i origin/main` is not runnable on this branch without breaking its
 pushed history; the technique and flags (`pick`, `squash`, `reword`, `fixup`) are noted for your
 local machine if you want to rehearse it: `git rebase -i HEAD~4` then squash the "wip"-style commits.
+
+---
+
+## Branch provenance (added 2026-11-28, honest disclosure)
+
+The 15 branches `chore/initial-scaffold`, `fix/issue-7-empty-average`, `fix/issue-8-negative-score`,
+`fix/issue-9-duplicate-roll`, `test/ep-suite-lab5`, `fix/bva-boundary-defect`, `test/unit-testing-lab7`,
+`feature/rank-students-tdd`, `feature/percentile-review`, `chore/sonarcloud-config`,
+`test/coverage-100-gate`, `feat/flask-api-lab12`, `feat/ui-journeys-lab13`, `docs/final-verification`,
+`docs/evidence-images` were **recreated on 2026-11-28 from the real head commits of merged squash
+PRs #4 and #13–#26** (e.g. `feature/rank-students-tdd` = `58bbfec`, the exact tip of PR #19;
+`feature/percentile-review` = `71693f6`, the tip of PR #20).
+
+Why: the lab work itself was executed sequentially on one bound session branch
+(`arena/3123ce63-sqe-library-management`) — a sandbox constraint described above — so no per-task
+branches existed on the remote, and `delete_branch_on_merge` was never used. The refs were re-pushed
+**unchanged at those exact commits**: no commit was altered, added, removed, or reordered, and every
+listed branch tip is byte-identical to what GitHub recorded as the PR's head at merge time
+(`gh pr list --state merged --json number,headRefName,headRefOid`).
+
+This makes the branch list reflect the real lab-by-lab structure. `main` remains linear (squash
+merges only, no merge commits). These branches are archival; future work continues on purpose-named
+branches cut from `main`.
