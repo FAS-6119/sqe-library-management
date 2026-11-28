@@ -73,3 +73,38 @@ the second branch adapts — never the reverse.
 
 Conventions enforced from here on: `<type>(<scope>): <imperative description>` with types
 `feat|fix|test|docs|refactor|chore|ci`, subject ≤ 72 chars, body explains *why*.
+
+---
+
+## Main history (verified linear — Lab 2 deliverable)
+
+`git log --oneline origin/main -15` after the full series (all squash merges, no branchy merges):
+
+```
+41c0ef9 feat(webapp): GradeBook UI + Selenium Page Object suite (Lab 13) (#24)
+1334b0a feat(api): GradeBook REST API with pytest automation (Lab 12) (#23)
+4d86087 test(coverage): 100% line/branch; coverage gate enforced (Lab 11) (#22)
+1163725 feat(sonar): SonarCloud configuration and triage (Lab 10) (#21)
+aa486cf feat(gradebook): add percentile() (#20)
+e2470b8 feat(rank): rank_students via strict TDD (Lab 8) (#19)
+b407348 test(unit): fixture refactor, mocking and consolidated sweep (Lab 7) (#18)
+6d84cf1 test(bva): boundary value analysis; fix 7th-score off-by-one (#17)
+37c96e6 test(ep): equivalence partitioning suite and analysis (Lab 5) (#16)
+eaa8492 fix(gradebook): reject duplicate roll numbers in roster (#15)
+6948ac4 fix(gradebook): reject out-of-range scores in add_score (#14)
+0a09fde fix(gradebook): guard average() against empty score list (#13)
+992e99a chore: repository scaffolding, docs and GitHub templates (Labs 1 & 2) (#4)
+65b477d docs: add project README
+```
+
+`git log --graph --oneline origin/main` renders as a single straight line of squashed PR commits.
+
+**Rebase practice (Lab 2, Task 5) — honest note:** rather than a separate throwaway
+`feature/interactive-rebase-practice` branch (sandbox rule: single session branch, nothing may be
+force-pushed), the lesson was applied in-place twice: the messy mid-series state was re-ordered into
+small Conventional Commits *before* opening the Lab 8 PR (the rank_students series is exactly the
+"wip → clean, ordered commits" transformation a `git rebase -i` produces). The squash-merge itself
+(`gh pr merge --squash`) is the server-side equivalent of squashing N local commits into one clean
+commit. Local `git rebase -i origin/main` is not runnable on this branch without breaking its
+pushed history; the technique and flags (`pick`, `squash`, `reword`, `fixup`) are noted for your
+local machine if you want to rehearse it: `git rebase -i HEAD~4` then squash the "wip"-style commits.
