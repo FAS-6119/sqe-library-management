@@ -19,3 +19,13 @@ def test_rank_students_single_student_roster():
     lone = make_student("Ali", 101, [80])
     roster.register(lone)
     assert rank_students(roster) == [lone]
+
+
+def test_rank_students_orders_by_average_descending():
+    roster = Roster()
+    low = make_student("Low", 103, [50, 60])     # 55
+    high = make_student("High", 101, [90, 95])   # 92.5
+    mid = make_student("Mid", 102, [70, 80])     # 75
+    for s in (low, high, mid):
+        roster.register(s)
+    assert [s.name for s in rank_students(roster)] == ["High", "Mid", "Low"]
