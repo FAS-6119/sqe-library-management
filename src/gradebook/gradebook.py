@@ -149,8 +149,9 @@ class Roster:
         """Add an in-progress student (0–6 scores). Used by the API lifecycle (create → add scores)."""
         if not isinstance(student, Student):
             raise TypeError("student must be a Student")
+        if self._has_roll_no(student.roll_no):
+            raise ValueError(f"a student with roll number {student.roll_no} already exists")
         self._check_capacity(student)
-        # defect #C: duplicate roll numbers are not rejected yet
         self.students.append(student)
         return student
 
@@ -164,8 +165,9 @@ class Roster:
             raise TypeError("student must be a Student")
         if not (MIN_SCORES_FINALISED <= len(student.scores) <= MAX_SCORES):
             raise ValueError(f"a finalised student must have between {MIN_SCORES_FINALISED} and {MAX_SCORES} scores")
+        if self._has_roll_no(student.roll_no):
+            raise ValueError(f"a student with roll number {student.roll_no} already exists")
         self._check_capacity(student)
-        # defect #C: duplicate roll numbers are not rejected yet
         self.students.append(student)
         return student
 
