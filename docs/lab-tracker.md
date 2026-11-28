@@ -19,8 +19,8 @@ Legend: NOT STARTED → ANALYZED → IN PROGRESS → IMPLEMENTED → TESTED → 
 | Lab 11 | Automated Test Coverage | **VERIFIED** | 82% → **100% line, 60/60 branch**; `docs/coverage-notes.md`; gate `--cov-fail-under=85` in `pytest.ini`, proven exit≠0 at 71.63% and exit=0 at 100% (`reports/lab11-gate-*.txt`) |
 | Lab 12 | API Testing (Flask track) | **VERIFIED** | `src/api/app.py` (5 endpoints; 201/200/400/404/409); 23 API tests; `docs/api-exploration.md` + `reports/lab12-curl-session.txt` (real curl); suite 141 passed, cov 98% |
 | Lab 13 | Selenium UI Testing | **IMPLEMENTED — run locally** | `src/webapp/`, `pages/student_page.py` (POM + WebDriverWait), `tests/test_ui_journeys.py` (4 journeys, skip w/o browser), `docs/selenium-notes.md`; curl-verified end-to-end |
-| Lab 14 | CI/CD (GitHub Actions) | **NOT PROVIDED** | Referenced in manuals; materials not in the PDFs |
-| Lab 15 | Defect Lifecycle & Audit | **NOT PROVIDED** | Referenced in manuals; materials not in the PDFs |
+| Lab 14 | CI/CD (GitHub Actions) | **SKIPPED — not required** | Instructor has not asked for it (student confirmed 2026-11-28); excluded from submission |
+| Lab 15 | Defect Lifecycle & Audit | **SKIPPED — not required** | Instructor has not asked for it (student confirmed 2026-11-28); excluded from submission |
 
 ## Overall
 
