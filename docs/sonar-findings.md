@@ -12,9 +12,11 @@
 **+ → Analyze new project** → select `FAS-6119/sqe-library-management` → enable **Automatic
 Analysis**. No token, no CI needed; SonarCloud analyzes every push automatically.
 
-**Option B (CI-backed scan):** create `SONAR_TOKEN` (SonarCloud → My Account → Security),
-add it as a GitHub Actions secret (repo → Settings → Secrets and variables → Actions), then add a
-workflow using `sonarsource/sonarqube-scan-action`. Left for the Lab 14 CI setup.
+**Option B (CI-backed scan, workflow committed):** `.github/workflows/sonar.yml` is included —
+it is `workflow_dispatch` only (no red ❌ on push; Lab 14 CI is out of scope). Add `SONAR_TOKEN`
+(SonarCloud → My Account → Security) as a repo secret (Settings → Secrets and variables → Actions),
+then Actions → "SonarCloud (manual scan)" → Run workflow. Results appear on the same SonarCloud
+dashboard.
 
 `sonar-project.properties` is committed (sources=src, tests=tests, python 3.10). ⏳ Screenshot of
 the first Dashboard overview (Bugs / Vulnerabilities / Code Smells / Coverage / Duplications) —

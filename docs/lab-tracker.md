@@ -15,7 +15,7 @@ Legend: NOT STARTED → ANALYZED → IN PROGRESS → IMPLEMENTED → TESTED → 
 | Lab 07 | Unit Testing (fixtures, mocks) | **VERIFIED** | shared fixtures w/ scope comments (`conftest.py`), `test_roster_average.py`, `test_persistence.py` (mocked open + GradeBookIOError), parametrized sweep, `pytest.ini`, `docs/unit-testing-notes.md` |
 | Lab 08 | Test-Driven Development | **VERIFIED** | `rank_students()` via 5 cycles (13 ordered commits), `docs/tdd-log.md`, red/green/refactor logs in `reports/lab08-*.txt`, merged PR #19 |
 | Lab 09 | Code Review via PRs | **VERIFIED** | `docs/code-review-checklist.md` (checklist + retrospective); PR #20: 7 inline comments incl. 1 suggestion block, Request-changes flow (own-PR restriction documented), fixes `71693f6`, 7/7 threads resolved, merged |
-| Lab 10 | Static Analysis (SonarCloud) | **IN PROGRESS — manual step** | `sonar-project.properties`; ruff pre-triage (7 findings fixed, `README`-level cleanup); `docs/sonar-findings.md`; **first scan + Quality Gate screenshot = your sonarcloud.io step** |
+| Lab 10 | Static Analysis (SonarCloud) | **IN PROGRESS — manual step** | `sonar-project.properties`; ruff pre-triage (7 findings fixed); `.github/workflows/sonar.yml` (manual one-off scan via SONAR_TOKEN); `docs/sonar-findings.md`; **first scan + Quality Gate screenshot = your sonarcloud.io step** |
 | Lab 11 | Automated Test Coverage | **VERIFIED** | 82% → **100% line, 60/60 branch**; `docs/coverage-notes.md`; gate `--cov-fail-under=85` in `pytest.ini`, proven exit≠0 at 71.63% and exit=0 at 100% (`reports/lab11-gate-*.txt`) |
 | Lab 12 | API Testing (Flask track) | **VERIFIED** | `src/api/app.py` (5 endpoints; 201/200/400/404/409); 23 API tests; `docs/api-exploration.md` + `reports/lab12-curl-session.txt` (real curl); suite 141 passed, cov 98% |
 | Lab 13 | Selenium UI Testing | **IMPLEMENTED — run locally** | `src/webapp/`, `pages/student_page.py` (POM + WebDriverWait), `tests/test_ui_journeys.py` (4 journeys, skip w/o browser), `docs/selenium-notes.md`; curl-verified end-to-end |
@@ -25,6 +25,9 @@ Legend: NOT STARTED → ANALYZED → IN PROGRESS → IMPLEMENTED → TESTED → 
 ## Overall
 
 - Labs 01–13: code complete and verified wherever this sandbox can execute (141 passed, 4 UI skips).
+- Generated evidence images are committed in `screenshots/` (real pytest/coverage/git output,
+  clearly labelled "GENERATED evidence") + `scripts/generate_evidence_images.py`.
 - Manual steps left to you (≈30–45 min): branch protection, merge-method toggle, Project board,
-  SonarCloud import + before/after screenshots, and the 5-minute Selenium run on your machine.
-- See `docs/SCREENSHOTS.md` for the exact screenshot list to add to `screenshots/`.
+  SonarCloud import + before/after screenshots, the 5-minute Selenium run on your machine, and the
+  authenticated-page captures listed in `docs/SCREENSHOTS.md`.
+
