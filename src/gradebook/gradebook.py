@@ -120,11 +120,6 @@ class Student:
         return f"Student(name={self.name!r}, roll_no={self.roll_no}, scores={self.scores})"
 
 
-def rank_students(roster):
-    """Return students sorted by average score descending; ties broken alphabetically by name (REQ-9)."""
-    return sorted(roster.students, key=lambda s: (-s.average(), s.name))
-
-
 def percentile(student, roster):
     """Percentile of `student` within `roster` (REQ-13).
 
@@ -204,7 +199,7 @@ class Roster:
 
     def generate_top_students(self, n=5):
         """Ranked top-students report (REQ-13)."""
-        ranked = rank_students(self)
+        ranked = sorted(self.students, key=lambda s: (-s.average(), s.name.lower(), s.roll_no))
         lines = ["GradeBook — Top Students Report"]
         for i, s in enumerate(ranked[:n], start=1):
             lines.append(f"{i}. {s.name} (roll {s.roll_no}) — {s.average():.1f} [{s.letter_grade()}]")

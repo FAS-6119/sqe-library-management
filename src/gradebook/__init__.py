@@ -14,7 +14,6 @@ from gradebook.gradebook import (
     Student,
     letter_grade,
     percentile,
-    rank_students,
     validate_name,
 )
 
@@ -34,6 +33,5 @@ __all__ = [
     "Student",
     "letter_grade",
     "percentile",
-    "rank_students",
     "validate_name",
 ]
