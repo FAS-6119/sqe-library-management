@@ -236,4 +236,4 @@ class Roster:
 
 def rank_students(roster):
     """Return students sorted by average score descending (REQ-9); ties broken by name."""
-    return []
+    return list(roster.students)
