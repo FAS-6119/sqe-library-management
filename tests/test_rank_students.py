@@ -12,3 +12,10 @@ def make_student(name, roll_no, scores):
 def test_rank_students_empty_roster_returns_empty_list():
     roster = Roster()
     assert rank_students(roster) == []
+
+
+def test_rank_students_single_student_roster():
+    roster = Roster()
+    lone = make_student("Ali", 101, [80])
+    roster.register(lone)
+    assert rank_students(roster) == [lone]

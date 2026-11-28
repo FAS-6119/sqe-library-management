@@ -1,0 +1,2 @@
+FAILED tests/test_rank_students.py::test_rank_students_single_student_roster
+========================= 1 failed, 1 passed in 0.02s ==========================
