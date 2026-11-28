@@ -22,7 +22,7 @@ def test_save_to_file_writes_expected_content(mocker, tmp_path):
     roster.save_to_file("/tmp/gradebook-any.txt")  # path is fake; open is mocked
 
     handle = mocked_open.return_value
-    written = "".join(call.args[0] for call in handle.write.call_args_list)
+    written = "".join(str(arg) for call in handle.writelines.call_args_list for arg in call.args)
     assert "101,Ali,80;90\n" in written
     assert "102,Sara,70\n" in written
     mocked_open.assert_called_once_with("/tmp/gradebook-any.txt", "w", encoding="utf-8")
