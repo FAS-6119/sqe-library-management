@@ -1,0 +1,75 @@
+import pytest
+
+from gradebook.gradebook import MAX_SCORES, Roster, Student
+
+
+# --- Equivalence classes for the scores-per-student rule (Lab 5, Task 3) ---
+# Finalisation rule (add_student): 0 scores invalid, 1-6 valid, 7+ invalid.
+@pytest.mark.parametrize("n_scores,expect_ok", [
+    (0, False),
+    (3, True),
+    (8, False),
+], ids=["zero-scores", "three-scores", "eight-scores"])
+def test_add_student_scores_per_student_rule(n_scores, expect_ok):
+    s = Student("Ali", 101)
+    s.scores.extend([70] * n_scores)
+    roster = Roster()
+    if expect_ok:
+        roster.add_student(s)
+        assert len(roster.students) == 1
+    else:
+        with pytest.raises(ValueError):
+            roster.add_student(s)
+
+
+# --- add_score() equivalence classes (REQ-3, REQ-4) ---
+@pytest.mark.parametrize("score", [0, 1, 50, 99, 100])
+def test_add_score_valid_classes(score):
+    s = Student("Ali", 101)
+    s.add_score(score)
+    assert s.scores == [score]
+
+
+@pytest.mark.parametrize("score", [-1, -100, 101, 150])
+def test_add_score_invalid_range_classes(score):
+    s = Student("Ali", 101)
+    with pytest.raises(ValueError):
+        s.add_score(score)
+    assert s.scores == []
+
+
+@pytest.mark.parametrize("score", ["80", None, True, 85.5j])
+def test_add_score_non_numeric_classes(score):
+    s = Student("Ali", 101)
+    with pytest.raises((TypeError, ValueError)):
+        s.add_score(score)
+
+
+# --- REQ-1 duplicate roll number ---
+def test_register_duplicate_roll_number_rejected():
+    roster = Roster()
+    roster.register(Student("Ali", 101))
+    with pytest.raises(ValueError):
+        roster.register(Student("Sara", 101))
+
+
+def test_add_student_duplicate_roll_number_rejected():
+    roster = Roster()
+    s1 = Student("Ali", 101)
+    s1.scores = [80]
+    roster.add_student(s1)
+    s2 = Student("Sara", 101)
+    s2.scores = [90]
+    with pytest.raises(ValueError):
+        roster.add_student(s2)
+
+
+def test_distinct_roll_numbers_accepted():
+    roster = Roster()
+    roster.register(Student("Ali", 101))
+    roster.register(Student("Sara", 102))
+    assert [s.roll_no for s in roster.students] == [101, 102]
+
+
+def test_max_scores_constant_is_six():
+    assert MAX_SCORES == 6

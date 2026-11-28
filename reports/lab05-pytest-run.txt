@@ -1,0 +1,58 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/user/sqe-library-management
+configfile: pytest.ini
+testpaths: tests
+plugins: mock-3.17.0, cov-7.1.0
+collecting ... collected 47 items
+
+tests/test_letter_grade.py::test_letter_grade_valid_classes[45-F] PASSED [  2%]
+tests/test_letter_grade.py::test_letter_grade_valid_classes[65-D] PASSED [  4%]
+tests/test_letter_grade.py::test_letter_grade_valid_classes[75-C] PASSED [  6%]
+tests/test_letter_grade.py::test_letter_grade_valid_classes[85-B] PASSED [  8%]
+tests/test_letter_grade.py::test_letter_grade_valid_classes[95-A] PASSED [ 10%]
+tests/test_letter_grade.py::test_letter_grade_invalid_classes[-10] PASSED [ 12%]
+tests/test_letter_grade.py::test_letter_grade_invalid_classes[150] PASSED [ 14%]
+tests/test_letter_grade.py::test_letter_grade_non_numeric_input[85] PASSED [ 17%]
+tests/test_letter_grade.py::test_letter_grade_non_numeric_input[None] PASSED [ 19%]
+tests/test_letter_grade.py::test_letter_grade_non_numeric_input[True] PASSED [ 21%]
+tests/test_roster.py::test_add_student_scores_per_student_rule[zero-scores] PASSED [ 23%]
+tests/test_roster.py::test_add_student_scores_per_student_rule[three-scores] PASSED [ 25%]
+tests/test_roster.py::test_add_student_scores_per_student_rule[eight-scores] PASSED [ 27%]
+tests/test_roster.py::test_add_score_valid_classes[0] PASSED             [ 29%]
+tests/test_roster.py::test_add_score_valid_classes[1] PASSED             [ 31%]
+tests/test_roster.py::test_add_score_valid_classes[50] PASSED            [ 34%]
+tests/test_roster.py::test_add_score_valid_classes[99] PASSED            [ 36%]
+tests/test_roster.py::test_add_score_valid_classes[100] PASSED           [ 38%]
+tests/test_roster.py::test_add_score_invalid_range_classes[-1] PASSED    [ 40%]
+tests/test_roster.py::test_add_score_invalid_range_classes[-100] PASSED  [ 42%]
+tests/test_roster.py::test_add_score_invalid_range_classes[101] PASSED   [ 44%]
+tests/test_roster.py::test_add_score_invalid_range_classes[150] PASSED   [ 46%]
+tests/test_roster.py::test_add_score_non_numeric_classes[80] PASSED      [ 48%]
+tests/test_roster.py::test_add_score_non_numeric_classes[None] PASSED    [ 51%]
+tests/test_roster.py::test_add_score_non_numeric_classes[True] PASSED    [ 53%]
+tests/test_roster.py::test_add_score_non_numeric_classes[85.5j] PASSED   [ 55%]
+tests/test_roster.py::test_register_duplicate_roll_number_rejected PASSED [ 57%]
+tests/test_roster.py::test_add_student_duplicate_roll_number_rejected PASSED [ 59%]
+tests/test_roster.py::test_distinct_roll_numbers_accepted PASSED         [ 61%]
+tests/test_roster.py::test_max_scores_constant_is_six PASSED             [ 63%]
+tests/test_validate_name.py::test_validate_name_valid_classes[Ali] PASSED [ 65%]
+tests/test_validate_name.py::test_validate_name_valid_classes[Ali Khan] PASSED [ 68%]
+tests/test_validate_name.py::test_validate_name_valid_classes[Mary-Jane Watson] PASSED [ 70%]
+tests/test_validate_name.py::test_validate_name_valid_classes[Jean Claude] PASSED [ 72%]
+tests/test_validate_name.py::test_validate_name_valid_classes[A] PASSED  [ 74%]
+tests/test_validate_name.py::test_validate_name_valid_classes[AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA] PASSED [ 76%]
+tests/test_validate_name.py::test_validate_name_empty_or_blank[] PASSED  [ 78%]
+tests/test_validate_name.py::test_validate_name_empty_or_blank[   ] PASSED [ 80%]
+tests/test_validate_name.py::test_validate_name_over_length PASSED       [ 82%]
+tests/test_validate_name.py::test_validate_name_digits_or_symbols[Ali123] PASSED [ 85%]
+tests/test_validate_name.py::test_validate_name_digits_or_symbols[Ali@Khan] PASSED [ 87%]
+tests/test_validate_name.py::test_validate_name_digits_or_symbols[Ali_Khan] PASSED [ 89%]
+tests/test_validate_name.py::test_validate_name_digits_or_symbols[-Ali] PASSED [ 91%]
+tests/test_validate_name.py::test_validate_name_digits_or_symbols[Ali#] PASSED [ 93%]
+tests/test_validate_name.py::test_validate_name_non_string[None] PASSED  [ 95%]
+tests/test_validate_name.py::test_validate_name_non_string[123] PASSED   [ 97%]
+tests/test_validate_name.py::test_validate_name_non_string[bad2] PASSED  [100%]
+
+============================== 47 passed in 0.06s ==============================
