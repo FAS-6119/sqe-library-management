@@ -29,3 +29,12 @@ def test_rank_students_orders_by_average_descending():
     for s in (low, high, mid):
         roster.register(s)
     assert [s.name for s in rank_students(roster)] == ["High", "Mid", "Low"]
+
+
+def test_rank_students_breaks_ties_alphabetically():
+    roster = Roster()
+    zoe = make_student("zoe", 301, [70])       # identical average 70.0
+    amy = make_student("Amy", 302, [70])
+    for s in (zoe, amy):                        # insertion order: zoe first
+        roster.register(s)
+    assert [s.name for s in rank_students(roster)] == ["Amy", "zoe"]   # alphabetical, case-insensitive
