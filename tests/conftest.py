@@ -52,7 +52,10 @@ def big_seed_roster():
         # letters-only names (digits would fail validate_name)
         name = f"Student {chr(65 + i // 26)}{chr(65 + i % 26)}"
         s = Student(name, 1000 + i)
-        for sc in (60 + (i * 7) % 41, 55 + (i * 13) % 46):   # two deterministic scores each
+        for sc in (
+            60 + (i * 7) % 41,
+            55 + (i * 13) % 46,
+        ):  # two deterministic scores each
             s.add_score(sc)
         roster.add_student(s)
     return roster

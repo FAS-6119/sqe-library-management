@@ -108,7 +108,11 @@ class Student:
         return letter_grade(self.average())
 
     def to_dict(self):
-        return {"name": self.name, "roll_no": self.roll_no, "average": self.average() if self.scores else 0.0}
+        return {
+            "name": self.name,
+            "roll_no": self.roll_no,
+            "average": self.average() if self.scores else 0.0,
+        }
 
     def __eq__(self, other):
         return isinstance(other, Student) and other.roll_no == self.roll_no
@@ -117,7 +121,9 @@ class Student:
         return hash(self.roll_no)
 
     def __repr__(self):
-        return f"Student(name={self.name!r}, roll_no={self.roll_no}, scores={self.scores})"
+        return (
+            f"Student(name={self.name!r}, roll_no={self.roll_no}, scores={self.scores})"
+        )
 
 
 def percentile(student, roster):
@@ -146,7 +152,9 @@ class Roster:
         if not isinstance(student, Student):
             raise TypeError("student must be a Student")
         if self._has_roll_no(student.roll_no):
-            raise ValueError(f"a student with roll number {student.roll_no} already exists")
+            raise ValueError(
+                f"a student with roll number {student.roll_no} already exists"
+            )
         self._check_capacity(student)
         self.students.append(student)
         return student
@@ -160,9 +168,13 @@ class Roster:
         if not isinstance(student, Student):
             raise TypeError("student must be a Student")
         if not (MIN_SCORES_FINALISED <= len(student.scores) <= MAX_SCORES):
-            raise ValueError(f"a finalised student must have between {MIN_SCORES_FINALISED} and {MAX_SCORES} scores")
+            raise ValueError(
+                f"a finalised student must have between {MIN_SCORES_FINALISED} and {MAX_SCORES} scores"
+            )
         if self._has_roll_no(student.roll_no):
-            raise ValueError(f"a student with roll number {student.roll_no} already exists")
+            raise ValueError(
+                f"a student with roll number {student.roll_no} already exists"
+            )
         self._check_capacity(student)
         self.students.append(student)
         return student
@@ -203,7 +215,9 @@ class Roster:
         ranked = rank_students(self)
         lines = ["GradeBook — Top Students Report"]
         for i, s in enumerate(ranked[:n], start=1):
-            lines.append(f"{i}. {s.name} (roll {s.roll_no}) — {s.average():.1f} [{s.letter_grade()}]")
+            lines.append(
+                f"{i}. {s.name} (roll {s.roll_no}) — {s.average():.1f} [{s.letter_grade()}]"
+            )
         return "\n".join(lines)
 
     # -- persistence -----------------------------------------------------------
@@ -214,8 +228,10 @@ class Roster:
         """
         try:
             with open(path, "w", encoding="utf-8") as fh:
-                for s in self.students:
-                    fh.write(f"{s.roll_no},{s.name},{';'.join(str(sc) for sc in s.scores)}\n")
+                fh.writelines(
+                    f"{s.roll_no},{s.name},{';'.join(str(sc) for sc in s.scores)}\n"
+                    for s in self.students
+                )
         except OSError as exc:
             raise GradeBookIOError(f"could not save roster to {path}: {exc}") from exc
 
