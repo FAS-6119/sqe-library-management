@@ -39,10 +39,10 @@ pytest (unit, black-box, boundary, coverage), SonarCloud static analysis, and Se
 | Lab 07 | Unit Testing with pytest (fixtures, mocks) | ✅ Done |
 | Lab 08 | Test-Driven Development (Red–Green–Refactor) | ✅ Done |
 | Lab 09 | Code Review Using GitHub Pull Requests | ✅ Done |
-| Lab 10 | Static Code Analysis with SonarCloud | ⚠️ Configured — SonarCloud import is a manual step (see docs/SCREENSHOTS.md) |
+| Lab 10 | Static Code Analysis with SonarCloud | docs/SCREENSHOTS.md) |
 | Lab 11 | Automated Test Coverage (pytest-cov, ≥85% gate) | ✅ Done |
 | Lab 12 | API Testing (Flask REST API + pytest) | ✅ Done |
-| Lab 13 | Selenium-Based Automated UI Testing | ⚠️ Implemented — needs a local browser to execute (see Lab 13) |
+| Lab 13 | Selenium-Based Automated UI Testing | 
 
 Labs 14 (CI/CD) and 15 (Defect Lifecycle) are skipped — the instructor has not asked for them.
 
